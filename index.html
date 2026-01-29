@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Bootstrap CSS -->
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+    >
+
+    <!-- PyScript -->
+    <link rel="stylesheet" href="https://pyscript.net/releases/2025.7.3/core.css">
+    <script type="module" src="https://pyscript.net/releases/2025.7.3/core.js"></script>
+
+    <title>Intramurals Team Checker</title>
+
+    <style>
+        body {
+            background: linear-gradient(135deg, #cfe9ff, #f9fcff);
+            font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .card {
+            border-radius: 25px;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.18);
+            animation: slideUp 0.8s ease;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h2 {
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        .form-label {
+            font-weight: 600;
+        }
+
+        .form-check-label {
+            cursor: pointer;
+        }
+
+        .form-select {
+            border-radius: 12px;
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+
+        .form-select:focus {
+            border-color: #0d6efd;
+            box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.25);
+        }
+
+        .btn-signup {
+            background: linear-gradient(135deg, #0d6efd, #6610f2);
+            color: white;
+            font-weight: bold;
+            border-radius: 14px;
+            padding: 12px;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .btn-signup:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(13, 110, 253, 0.5);
+        }
+
+        .btn-signup:active {
+            transform: scale(0.97);
+        }
+
+        #output {
+            font-size: 1.15rem;
+            font-weight: 600;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        #image {
+            animation: pop 0.4s ease;
+        }
+
+        @keyframes pop {
+            from { transform: scale(0.8); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        /* Mobile optimization */
+        @media (max-width: 768px) {
+            .card {
+                width: 90% !important;
+            }
+        }
+
+        /* Glow and hover */
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.25);
+            transition: all 0.3s ease;
+        }
+
+        /* Buttons */
+        .form-check-input {
+            cursor: pointer;
+            transform: scale(1.15);
+        }
+
+        .form-check-input:checked {
+            background-color: #0d6efd;
+            border-color: #0d6efd;
+        }
+
+        /* Highlight */
+        .mb-3 {
+            padding: 12px;
+            border-radius: 14px;
+            transition: background 0.3s ease;
+        }
+
+        .mb-3:hover {
+            background: rgba(13, 110, 253, 0.05);
+        }
+
+        /* Output styling */
+        #output {
+            padding: 14px;
+            border-radius: 14px;
+            background: rgba(13, 110, 253, 0.08);
+            box-shadow: inset 0 0 10px rgba(13, 110, 253, 0.1);
+        }
+
+        /* Team badge styling */
+        .team-badge {
+            padding: 18px;
+            border-radius: 18px;
+            font-size: 1.3rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            animation: fadeScale 0.6s ease;
+        }
+
+        @keyframes fadeScale {
+            from {
+                opacity: 0;
+                transform: scale(0.85);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        /* Reset */
+        .btn-outline-secondary {
+            border-radius: 14px;
+            font-weight: 600;
+            transition: all 0.2s ease;
+        }
+
+        .btn-outline-secondary:hover {
+            background-color: #6c757d;
+            color: white;
+            transform: translateY(-1px);
+        }
+
+        .btn-outline-secondary:active {
+            transform: scale(0.97);
+        }
+    </style>
+</head>
+
+<body class="d-flex justify-content-center align-items-center vh-100">
+
+<div class="card p-4 w-50">
+    <h2 class="text-center mb-4">🏅 Intramurals Team Checker</h2>
+
+    <form>
+        <!-- Registration -->
+        <div class="mb-3">
+            <label class="form-label">Are you done with the online registration?</label><br>
+            <div class="form-check form-check-inline">
+                <input class="form-check-input" type="radio" name="registration" value="registered">
+                <label class="form-check-label">Yes</label>
+            </div>
+            <div class="form-check form-check-inline">
+                <input class="form-check-input" type="radio" name="registration" value="notRegistered">
+                <label class="form-check-label">No</label>
+            </div>
+        </div>
+
+        <!-- Medical Clearance -->
+        <div class="mb-3">
+            <label class="form-label">Do you have a medical clearance?</label><br>
+            <div class="form-check form-check-inline">
+                <input class="form-check-input" type="radio" name="clearance" value="cleared">
+                <label class="form-check-label">Yes</label>
+            </div>
+            <div class="form-check form-check-inline">
+                <input class="form-check-input" type="radio" name="clearance" value="notCleared">
+                <label class="form-check-label">No</label>
+            </div>
+        </div>
+
+        <!-- Grade & Section -->
+        <div class="mb-3">
+            <label class="form-label">Grade Level & Section</label>
+
+            <select id="level" class="form-select mb-2">
+                <option value="7">Grade 7</option>
+                <option value="8">Grade 8</option>
+                <option value="9">Grade 9</option>
+                <option value="10">Grade 10</option>
+            </select>
+
+            <select id="section" class="form-select">
+                <option value="emerald">Emerald</option>
+                <option value="ruby">Ruby</option>
+                <option value="sapphire">Sapphire</option>
+                <option value="topaz">Topaz</option>
+            </select>
+        </div>
+
+        <!-- Button -->
+        <!-- MAIN -->
+        <div class="d-grid">
+            <input
+                type="button"
+                py-click="intrams_checker"
+                value="Check Eligibility"
+                class="btn btn-signup"
+            >
+        </div>
+
+        <!-- Reset Button -->
+        <div class="d-grid mt-2">
+            <input
+                type="button"
+                onclick="location.reload()"
+                value="Reset Form"
+                class="btn btn-outline-secondary"
+            >
+        </div>
+    </form>
+
+    <div class="text-center mt-4">
+        <div id="output"></div>
+        <div id="image" class="mt-3"></div>
+    </div>
+</div>
+
+<py-script src="main.py"></py-script>
+
+</body>
+</html>
